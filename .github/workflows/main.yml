@@ -27,6 +27,7 @@ jobs:
       - name: Prepare site folder
         run: |
           mkdir -p _site
+          touch _site/.nojekyll
           cp system-programming-roadmap.html _site/index.html
 
       - name: Setup Pages

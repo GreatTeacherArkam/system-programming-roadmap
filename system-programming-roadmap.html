@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Programming Roadmap — All Pages</title>
+  <style>
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-alt: #f1f3f6;
+  --border: #e2e6ec;
+  --text: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --accent: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --done: #15803d;
+  --done-soft: #f0fdf4;
+  --danger: #b91c1c;
+}
+html.dark {
+  --bg: #0b0f17;
+  --surface: #111827;
+  --surface-alt: #182235;
+  --border: #243044;
+  --text: #f1f5f9;
+  --muted: #cbd5e1;
+  --subtle: #94a3b8;
+  --accent: #60a5fa;
+  --accent-soft: #172554;
+  --done: #34d399;
+  --done-soft: #052e16;
+  --danger: #f87171;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, textarea { font-family: inherit; }
+.layout {
+  display: grid;
+  grid-template-columns: 264px 1fr;
+  min-height: 100vh;
+}
+.layout.single {
+  grid-template-columns: 1fr;
+}
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 20px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.brand {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.brand-sub {
+  font-size: 12px;
+  color: var(--subtle);
+  margin-top: 2px;
+}
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+.nav-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.nav-btn .count { font-size: 11px; color: var(--subtle); }
+.main {
+  max-width: 920px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 28px 72px;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.crumb {
+  font-size: 13px;
+  color: var(--subtle);
+}
+.crumb strong { color: var(--text); font-weight: 600; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--surface-alt); }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+html.dark .btn.primary { color: #0b0f17; }
+.btn.danger { color: var(--danger); }
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.lead { color: var(--muted); margin: 0 0 14px; max-width: 68ch; font-size: 15px; }
+.meta-line { font-size: 12.5px; color: var(--subtle); margin-bottom: 18px; }
+.progress-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 22px;
+}
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.bar {
+  height: 8px;
+  background: var(--surface-alt);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: var(--done);
+  transition: width 180ms ease;
+}
+.toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.search {
+  flex: 1;
+  min-width: 200px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13.5px;
+}
+.seg {
+  display: inline-flex;
+  background: var(--surface-alt);
+  padding: 3px;
+  border-radius: 6px;
+  gap: 2px;
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 11px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.seg button.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+.section-block {
+  margin-top: 28px;
+}
+.sub-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+  margin: 22px 0 6px;
+}
+.sub-head h2 { margin: 0; font-size: 17px; letter-spacing: -0.015em; }
+.sub-desc { font-size: 13px; color: var(--subtle); margin: 4px 0 10px; }
+.todo-list {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.todo-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.todo-row:last-child { border-bottom: 0; }
+.todo-row.done .todo-title {
+  text-decoration: line-through;
+  color: var(--subtle);
+}
+.todo-row input[type="checkbox"] {
+  margin-top: 4px;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--done);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.todo-body { flex: 1; min-width: 0; }
+.todo-title { font-size: 14.5px; font-weight: 500; color: var(--text); }
+.todo-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.todo-links { font-size: 12.5px; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.todo-note-btn {
+  border: 0;
+  background: transparent;
+  color: var(--subtle);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.todo-note-btn:hover { background: var(--surface-alt); color: var(--text); }
+.note-box {
+  margin-top: 8px;
+  width: 100%;
+  min-height: 60px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  resize: vertical;
+}
+.add-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 22px;
+  display: grid;
+  gap: 10px;
+}
+.add-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.add-form input {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13.5px;
+}
+.scratchpad {
+  width: 100%;
+  min-height: 120px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  resize: vertical;
+}
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.overview-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: inherit;
+}
+.overview-card:hover { border-color: var(--accent); }
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.empty {
+  padding: 20px;
+  text-align: center;
+  color: var(--subtle);
+  font-size: 13.5px;
+}
+.prereq {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.footer-links {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--subtle);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+@media (max-width: 820px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+  .main { padding: 20px 16px 60px; }
+  .add-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main"></main>
+  </div>
+  <script>
+    const DATA = {"intro":{"title":"System Programming Roadmap","lead":"A roadmap to teach myself compiler dev, malware reverse engineering and kernel dev fundamentals. These are only for fundamental knowledge and do not make you a master of any — pick one or more fields later for deeper research.","note":"Topics to study here may or may not be in order and can be studied according to your preference, given that prerequisites are fulfilled for each one of them.","reference":{"label":"Low Level Programming University","url":"https://github.com/gurugio/lowlevelprogramming-university"}},"sections":[{"id":"prerequisites","index":"01","filename":"prerequisites.html","title":"Prerequisites","shortTitle":"Prerequisites","summary":"Digital electronics, how CPUs execute software, and POSIX basics.","intro":"Assuming you have a basic understanding of computer architecture, experience with at least one system programming language, some basics of how assembly works, and familiarity using any POSIX system.","prereqIds":[],"subsections":[{"id":"prereq-core","title":"Foundational Reading","items":[{"id":"pre-digital-electronics","title":"Introduction to Digital Electronics","description":"A detailed look at how computers work at the electronics level, by Agner Fog.","kind":"resource","links":[{"label":"PDF by Agner Fog","url":"https://agner.org/digital/digital_electronics_agner_fog.pdf"}]},{"id":"pre-cpu-land","title":"cpu.land","description":"The software equivalent walkthrough of how a CPU runs your programs.","kind":"resource","links":[{"label":"cpu.land","url":"https://cpu.land/"}]},{"id":"pre-posix-check","title":"POSIX System Familiarity","description":"Comfort working in a POSIX shell, compiling from the terminal, managing processes, files, and basic debugging tools.","kind":"practice"}]}]},{"id":"languages","index":"02","filename":"languages.html","title":"System Programming Languages","shortTitle":"Languages","summary":"Pick at least two of C, Rust, or C++ and build small projects.","intro":"Learn any two of the given languages, make some basic projects to get yourself familiar with them, and solve programming exercises.","prereqIds":["prerequisites"],"subsections":[{"id":"lang-list","title":"Core Languages","items":[{"id":"lang-c","title":"C","description":"Beej's Guide to C Programming.","kind":"resource","links":[{"label":"beej.us/guide/bgc","url":"https://beej.us/guide/bgc/"}]},{"id":"lang-rust","title":"Rust","description":"The Rust Programming Language book.","kind":"resource","links":[{"label":"doc.rust-lang.org/book","url":"https://doc.rust-lang.org/stable/book/"}]},{"id":"lang-cpp-written","title":"Learn C++ \u0026 Reference","description":"Structured C++ tutorials paired with the standard reference.","kind":"resource","links":[{"label":"Learn C++","url":"https://www.learncpp.com/"},{"label":"C++ reference","url":"https://en.cppreference.com/w/"}]},{"id":"lang-cpp-video","title":"C++ (Video Series)","description":"Full video playlist covering C++ fundamentals and internals.","kind":"resource","links":[{"label":"YouTube playlist","url":"https://www.youtube.com/playlist?list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb"}]},{"id":"lang-projects","title":"Build Small Projects \u0026 Exercises","description":"Learn any two languages above, complete small projects in each, and solve programming exercises.","kind":"project"}]}]},{"id":"computer-architecture","index":"03","filename":"computer-architecture.html","title":"Computer Architecture","shortTitle":"Architecture","summary":"ARM, RISC-V, superscalar pipelines, and microarchitecture.","intro":"Learn ARM and RISC-V based computer architecture to build an efficient and optimized approach toward solving problems at the hardware level.","prereqIds":["prerequisites"],"subsections":[{"id":"arch-books","title":"Books \u0026 Lectures","items":[{"id":"arch-quantitative","title":"Computer Architecture: A Quantitative Approach","description":"David A. Patterson \u0026 John L. Hennessy (5th edition).","kind":"resource","links":[{"label":"PDF","url":"http://acs.pub.ro/~cpop/SMPA/Computer%20Architecture%20A%20Quantitative%20Approach%20(5th%20edition).pdf"}]},{"id":"arch-arm","title":"Computer Organization and Design: ARM Edition","description":"David A. Patterson \u0026 John L. Hennessy.","kind":"resource","links":[{"label":"PDF","url":"http://home.ustc.edu.cn/~louwenqi/reference_books_tools/Computer%20Organization%20and%20Design%20ARM%20edition.pdf"}]},{"id":"arch-riscv","title":"Computer Organization and Design: RISC-V Edition","description":"David A. Patterson \u0026 John L. Hennessy.","kind":"resource","links":[{"label":"PDF","url":"https://www.cs.sfu.ca/~ashriram/Courses/CS295/assets/books/HandP_RISCV.pdf"}]},{"id":"arch-superscalar","title":"Modern Processor Design: Fundamentals of Superscalar Processors","description":"John Paul Shen \u0026 Mikko H. Lipasti.","kind":"resource","links":[{"label":"PDF","url":"https://github.com/savitham1/books/raw/master/Modern%20Processor%20Design%20-%20Fundamentals%20of%20Superscalar%20Processors.pdf"}]},{"id":"arch-inside-machine","title":"Inside the Machine","description":"Jon Stokes — an illustrated introduction to microprocessors and computer architecture.","kind":"resource","links":[{"label":"Internet Archive","url":"https://archive.org/details/inside-the-machine-an-illustrated-introduction-to-microprocessors-and-computer-architecture-pdfdrive"}]},{"id":"arch-cmu","title":"CMU Computer Architecture","description":"Lecture series on the CMU YouTube channel.","kind":"resource","links":[{"label":"YouTube channel","url":"https://www.youtube.com/channel/UCnoYy1k6I5gLIxhlNiStrdQ"}]}]}]},{"id":"assembly","index":"04","filename":"assembly.html","title":"Assembly","shortTitle":"Assembly","summary":"x86/x86_64 guides, Intel manuals, Compiler Explorer, and crackmes.","intro":"If you are not familiar with assembly yet, start with these quickstarts, manuals, and hands-on disassembly exercises.","prereqNote":"Learn about Digital Logic before diving in.","prereqLinks":[{"label":"Digital Logic (Agner Fog)","url":"https://agner.org/digital/digital_electronics_agner_fog.pdf"}],"prereqIds":["prerequisites"],"subsections":[{"id":"asm-guides","title":"Guides, Manuals \u0026 Videos","items":[{"id":"asm-masm","title":"x86 quickstart [MASM]","kind":"resource","links":[{"label":"UVA CS216 guide","url":"https://www.cs.virginia.edu/~evans/cs216/guides/x86.html"}]},{"id":"asm-nasm","title":"x86 quickstart [NASM]","kind":"resource","links":[{"label":"LMU NASM tutorial","url":"https://cs.lmu.edu/~ray/notes/nasmtutorial/"}]},{"id":"asm-tutor","title":"ASM Tutor [NASM]","kind":"resource","links":[{"label":"asmtutor.com","url":"https://asmtutor.com/"}]},{"id":"asm-davy","title":"Introduction to x86 Assembly Language by Davy","kind":"resource","links":[{"label":"YouTube playlist","url":"https://www.youtube.com/playlist?list=PLmxT2pVYo5LB5EzTPZGfFN0c2GDiSXgQe"}]},{"id":"asm-omu","title":"OMU x86_64 lessons","kind":"resource","links":[{"label":"omu.rce.so","url":"https://omu.rce.so/lessons/asm-x86-64/"}]},{"id":"asm-art","title":"The Art of Assembly Language","kind":"resource","links":[{"label":"Linux HTML Edition","url":"https://www.plantation-productions.com/Webster/www.artofasm.com/Linux/HTML/AoATOC.html"}]},{"id":"asm-intel","title":"Intel x64 Manuals","kind":"resource","links":[{"label":"Intel SDM","url":"https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"}]},{"id":"asm-godbolt","title":"Compiler Explorer","description":"Writing C programs and reading the disassembly always helps to match patterns.","kind":"resource","links":[{"label":"godbolt.org","url":"https://godbolt.org/"}]},{"id":"asm-0x44","title":"Reversing for Dummies (0x44)","description":"Reversing x86 and C code for beginners — to be able to reverse basic crackmes.","kind":"resource","links":[{"label":"0x44.cc article","url":"https://0x44.cc/reversing/2021/07/21/reversing-x86-and-c-code-for-beginners.html"}]}]},{"id":"asm-practice","title":"Practice","items":[{"id":"asm-crackmes","title":"Solve easy crackmes for exercise","description":"Try easy ones on crackmes.one and TryHackMe. Hard ones require pwning knowledge covered in Exploitation.","kind":"practice","links":[{"label":"crackmes.one","url":"https://crackmes.one"}],"internalRef":"exploitation"}]}]},{"id":"compilers","index":"05","filename":"compilers.html","title":"Compilers","shortTitle":"Compilers","summary":"Interpreters, bytecode VMs, emulators, LLVM, and JIT compilation.","intro":"Prerequisites include experience creating projects in a system programming language and a deep understanding of memory and CPU.","prereqNote":"Requires experience creating projects in a system programming language and a deep understanding of memory and CPU.","prereqIds":["languages","computer-architecture"],"subsections":[{"id":"comp-reading","title":"Books, Courses \u0026 References","items":[{"id":"comp-dragon","title":"Dragon Book","description":"Compilers: Principles, Techniques, and Tools.","kind":"resource","links":[{"label":"Wikipedia overview","url":"https://en.wikipedia.org/wiki/Compilers:_Principles,_Techniques,_and_Tools"}]},{"id":"comp-crafting","title":"Crafting Interpreters","description":"A great starting point for beginners.","kind":"resource","links":[{"label":"craftinginterpreters.com","url":"https://craftinginterpreters.com/"}]},{"id":"comp-lip","title":"Language Implementation Patterns","description":"Good insights on the workings of compilers.","kind":"resource","links":[{"label":"PragProg","url":"https://pragprog.com/titles/tpdsl/language-implementation-patterns/"}]},{"id":"comp-stanford","title":"Stanford Notes CS143","description":"Good assignments and notes related to compiler design.","kind":"resource","links":[{"label":"CS143 archive","url":"https://web.stanford.edu/class/archive/cs/cs143/cs143.1128"}]},{"id":"comp-cmu","title":"CMU Compiler Slides and Projects","kind":"resource","links":[{"label":"CMU 15-411","url":"https://www.cs.cmu.edu/~janh/courses/411/16/schedule.html"}]},{"id":"comp-awesome","title":"Awesome Compilers","kind":"resource","links":[{"label":"GitHub","url":"https://github.com/aalhour/awesome-compilers"}]},{"id":"comp-rust-lang","title":"Make a Language in Rust","kind":"resource","links":[{"label":"arzg.github.io/lang","url":"https://arzg.github.io/lang/"}]},{"id":"comp-rust-parse","title":"Rust Parsing Basics","kind":"resource","links":[{"label":"domenicquirl.github.io","url":"https://domenicquirl.github.io/blog/parsing-basics/"}]},{"id":"comp-llvm-docs","title":"Learn about the LLVM toolchain","kind":"resource","links":[{"label":"llvm.org/docs","url":"https://llvm.org/docs/"}]},{"id":"comp-iron-kaleidoscope","title":"LLVM tutorial in Rust","kind":"resource","links":[{"label":"iron-kaleidoscope","url":"https://github.com/jauhien/iron-kaleidoscope"}]}]},{"id":"comp-projects","title":"Hands-on Projects \u0026 Community","items":[{"id":"comp-proj-treewalk","title":"Make a tree-walk interpreted programming language","kind":"project"},{"id":"comp-proj-bytecode","title":"Implement a bytecode engine for your interpreter, with optimizations and GC","kind":"project"},{"id":"comp-proj-emulator","title":"Emulate Chip-8 or NES","description":"Requires knowledge of VM internals and graphics programming. You can use SDL as an IO/graphics/sound engine.","kind":"project","links":[{"label":"Chip-8 spec PDF","url":"https://www.cs.columbia.edu/~sedwards/classes/2016/4840-spring/designs/Chip8.pdf"},{"label":"NESdev Wiki","url":"https://www.nesdev.org/wiki/Nesdev_Wiki"}],"internalRef":"vm-internals"},{"id":"comp-proj-compiled","title":"Make a compiled programming language targeting one architecture","kind":"project"},{"id":"comp-proj-llvm","title":"Follow the LLVM tutorial to make your first language using the LLVM backend","kind":"project"},{"id":"comp-proj-jit","title":"Build a Just-In-Time compiler around the bytecode engine; detect hot regions and JIT them","kind":"project"},{"id":"comp-discord","title":"Discord server (lang-dev section)","kind":"community","links":[{"label":"Join Discord","url":"https://discord.gg/RrDnEj6r9k"}]}]}]},{"id":"exploitation","index":"06","filename":"exploitation.html","title":"Exploitation","shortTitle":"Exploitation","summary":"Binary exploitation, ROP, Windows reversing, and CTF wargames.","intro":"Prerequisites include experience with assembly. Covers Linux and Windows binary exploitation fundamentals up through CTF practice.","prereqNote":"Prerequisites include experience with Assembly.","prereqIds":["assembly"],"subsections":[{"id":"exp-core","title":"Core Exploitation Resources","items":[{"id":"exp-ike","title":"ike: Systems Hacking Handbook","kind":"resource","links":[{"label":"ike.mahaloz.re","url":"https://ike.mahaloz.re/1_introduction/introduction.html"}]},{"id":"exp-pwncollege","title":"pwn.college","description":"Best learning resource from assembly all the way to kernel exploitation.","kind":"resource","links":[{"label":"pwn.college","url":"https://pwn.college"}]},{"id":"exp-samsclass","title":"Introduction to Exploit Development","kind":"resource","links":[{"label":"samsclass.info","url":"https://samsclass.info/127/ED_2020.shtml"}]},{"id":"exp-nightmare","title":"Nightmare","description":"Intro to binary exploitation based around CTFs.","kind":"resource","links":[{"label":"guyinatuxedo.github.io","url":"https://guyinatuxedo.github.io/index.html"}]},{"id":"exp-cs6265","title":"CS6265: Reverse Engineering and Binary Exploitation Lab","kind":"resource","links":[{"label":"Lab PDF","url":"https://tc.gts3.org/cs6265/2021/_static/tut.pdf"}]},{"id":"exp-omu-labs","title":"OMU exploitation labs","kind":"resource","links":[{"label":"omu.rce.so/gcc-2022","url":"https://omu.rce.so/gcc-2022/"}]},{"id":"exp-liveoverflow","title":"LiveOverflow's binexp series","kind":"resource","links":[{"label":"YouTube playlist","url":"https://www.youtube.com/playlist?list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN"}]},{"id":"exp-0xinfection","title":"Tutorial by 0xinfection","kind":"resource","links":[{"label":"0xinfection.github.io","url":"https://0xinfection.github.io/reversing/"}]},{"id":"exp-infosec-ref","title":"Exploit dev on the Infosec Reference","kind":"resource","links":[{"label":"GitHub","url":"https://github.com/rmusser01/Infosec_Reference/blob/master/Draft/Exploit_Dev.md"}]},{"id":"exp-rop","title":"ROP Emporium","kind":"resource","links":[{"label":"ropemporium.com","url":"https://ropemporium.com/index.html"}]}]},{"id":"exp-windows","title":"Windows Stuff","items":[{"id":"exp-win-x64","title":"Windows x64 reversing","kind":"resource","links":[{"label":"Z0FCourse","url":"https://github.com/0xZ0F/Z0FCourse_ReverseEngineering"}]},{"id":"exp-win32","title":"Win32 API programming","kind":"resource","links":[{"label":"PDF","url":"https://riptutorial.com/Download/win32-api.pdf"}]},{"id":"exp-win-dev","title":"Windows exploit dev","kind":"resource","links":[{"label":"GitHub collection","url":"https://github.com/FULLSHADE/WindowsExploitationResources"}]},{"id":"exp-cazz","title":"Cazz's YouTube channel","kind":"resource","links":[{"label":"YouTube @cazz","url":"https://www.youtube.com/@cazz"}]},{"id":"exp-gamehacking","title":"Game Hacking Academy","kind":"resource","links":[{"label":"gamehacking.academy","url":"https://gamehacking.academy/about"}]}]},{"id":"exp-ctfs","title":"CTFs \u0026 Wargames","description":"After learning about some exploitation, solve CTFs.","items":[{"id":"exp-pwnable","title":"pwnable.kr","kind":"practice","links":[{"label":"pwnable.kr","url":"https://pwnable.kr"}]},{"id":"exp-edited","title":"Exploit Education VMs","kind":"practice","links":[{"label":"exploit.education","url":"https://exploit.education/"}]},{"id":"exp-otw","title":"OverTheWire wargames covering exploitation","kind":"practice","links":[{"label":"overthewire.org","url":"https://overthewire.org/wargames"}]},{"id":"exp-htb","title":"HackTheBox challenges based on binary exploitation","kind":"practice"}]}]},{"id":"browser-hacking","index":"07","filename":"browser-hacking.html","title":"Browser Hacking","shortTitle":"Browser Hacking","summary":"Toy engines, JS VMs, 2D graphics, networking, and browser pwn.","intro":"Prerequisites include high-level knowledge of VM internals and a solid understanding and experience with Compiler Engineering.","prereqNote":"Requires VM Internals and Compiler Engineering (plus solid binary exploitation skills for the exploitation subsection).","prereqIds":["vm-internals","compilers"],"subsections":[{"id":"bh-dev","title":"Development","items":[{"id":"bh-dom-rust","title":"Create a basic HTML DOM parser in Rust","kind":"resource","links":[{"label":"YouTube video","url":"https://www.youtube.com/watch?v=brhuVn91EdY"}]},{"id":"bh-toy-engine","title":"Toy browser engine \u0026 Browser from scratch","kind":"resource","links":[{"label":"mbrubeck toy layout engine","url":"https://limpet.net/mbrubeck/2014/08/08/toy-layout-engine-1.html"},{"label":"Browser from scratch","url":"https://zerox-dg.github.io/blog/2020/05/29/Browser-from-Scratch-Introduction/"}]},{"id":"bh-kling-vm","title":"JavaScript bytecode VM — Andreas Kling","kind":"resource","links":[{"label":"YouTube playlist","url":"https://www.youtube.com/playlist?list=PLMOpZvQB55beChggmvk-sUm8X_vSezpqL"}]},{"id":"bh-kling-ast","title":"Browser Parsing \u0026 JS AST — Andreas Kling","kind":"resource","links":[{"label":"YouTube playlist","url":"https://www.youtube.com/playlist?list=PLMOpZvQB55be0Nfytz9q2KC_drvoKtkpS"}]},{"id":"bh-inside-browser","title":"Inside look at modern web browser","kind":"resource","links":[{"label":"Google Developers article","url":"https://developers.google.com/web/updates/2018/09/inside-browser-part1"}]},{"id":"bh-blogs","title":"Engine blogs to follow","kind":"resource","links":[{"label":"V8","url":"https://v8.dev/blog"},{"label":"MozHacks","url":"https://hacks.mozilla.org/"},{"label":"WebKit","url":"https://webkit.org/blog/"}]},{"id":"bh-docs","title":"Browser engine docs","kind":"resource","links":[{"label":"Firefox","url":"https://firefox-source-docs.mozilla.org/index.html"},{"label":"Chromium","url":"https://chromium.googlesource.com/chromium/src/+/master/docs/README.md"},{"label":"WebKit Wiki","url":"https://chromium.googlesource.com/chromium/src/+/master/docs/README.md"}]},{"id":"bh-compiler-compiler","title":"Compiler Compiler (JS engine Twitch series)","kind":"resource","links":[{"label":"MozHacks post","url":"https://hacks.mozilla.org/2020/06/compiler-compiler-working-on-a-javascript-engine/"}]},{"id":"bh-graphics","title":"Choose a 2D graphics library","description":"You can use OpenGL or Vulkan to render CSS, though it is rarely worth it. Skia works well on Linux/Android, Direct2D is Windows-only, and Cairo or Blend2D are cross-platform.","kind":"resource","links":[{"label":"OpenGL","url":"https://learnopengl.com"},{"label":"Skia","url":"https://skia.org/"},{"label":"Direct2D","url":"https://learn.microsoft.com/en-us/windows/win32/direct2d/direct2d-portal"},{"label":"Cairo","url":"https://www.cairographics.org/"},{"label":"Blend2D","url":"https://blend2d.com"}]},{"id":"bh-v8-gc","title":"High-performance GC for V8","kind":"resource","links":[{"label":"v8.dev blog","url":"https://v8.dev/blog/high-performance-cpp-gc"}]},{"id":"bh-jit","title":"Adventures in JIT compilation","kind":"resource","links":[{"label":"eli.thegreenplace.net","url":"https://eli.thegreenplace.net/2017/adventures-in-jit-compilation-part-1-an-interpreter/"}]},{"id":"bh-jsc-speculation","title":"Speculation in JavaScriptCore","kind":"resource","links":[{"label":"webkit.org","url":"https://webkit.org/blog/10308/speculation-in-javascriptcore/"}]},{"id":"bh-networking","title":"Network Programming","kind":"resource","links":[{"label":"Rust Networking","url":"https://www.rust-lang.org/what/networking"},{"label":"Rust std::net","url":"https://doc.rust-lang.org/std/net/index.html"},{"label":"Beej's Guide to Network Programming (C)","url":"https://beej.us/guide/bgnet/"}]},{"id":"bh-proj-browser","title":"Build your own minimal browser following WHATWG standards","description":"After learning parsing, rendering, and JIT, implement basic APIs and minimal features.","kind":"project","links":[{"label":"whatwg.org","url":"https://whatwg.org/"}]}]},{"id":"bh-exploit","title":"Exploitation","description":"A great way to understand how a browser works is to try to hack it (requires solid binary exploitation skills).","items":[{"id":"bh-exp-liveoverflow","title":"Browser Exploitation series by LiveOverflow","kind":"resource","links":[{"label":"YouTube playlist","url":"https://www.youtube.com/playlist?list=PLhixgUqwRTjwufDsT1ntgOY9yjZgg5H_t"},{"label":"Written series","url":"https://liveoverflow.com/topic/browser-exploitation/"}]},{"id":"bh-exp-wasm","title":"WebAssembly Hacking talk (Black Hat)","kind":"resource","links":[{"label":"YouTube video","url":"https://www.youtube.com/watch?v=DFPD9yI-C70"}]},{"id":"bh-exp-pwn","title":"Browser pwn on GitHub","kind":"resource","links":[{"label":"m1ghtym0/browser-pwn","url":"https://github.com/m1ghtym0/browser-pwn"}]},{"id":"bh-exp-ufl","title":"Web Browser Exploitation — University of Florida","kind":"resource","links":[{"label":"YouTube video","url":"https://www.youtube.com/watch?v=-bfO-b5gzHc"}]},{"id":"bh-exp-cves","title":"Study CVE \u0026 CTF writeups for browsers or runtimes","kind":"practice"}]}]},{"id":"malware","index":"08","filename":"malware.html","title":"Malware","shortTitle":"Malware","summary":"Static/dynamic analysis, reversing workshops, and sample archives.","intro":"Prerequisites include a high-level understanding of Windows and solid reverse engineering skills.","prereqNote":"Requires high-level understanding of Windows and solid reverse engineering skills.","prereqIds":["exploitation"],"subsections":[{"id":"mal-core","title":"Foundations \u0026 Bootcamps","items":[{"id":"mal-pma","title":"Practical Malware Analysis","description":"Hands-on guide to dissecting malicious software.","kind":"resource","links":[{"label":"Book listing","url":"https://www.amazon.in/Practical-Malware-Analysis-Hands-Dissecting/dp/1593272901"}]},{"id":"mal-hackersploit","title":"Malware analysis bootcamp by HackerSploit","kind":"resource","links":[{"label":"YouTube playlist","url":"https://www.youtube.com/playlist?list=PLBf0hzazHTGMSlOI2HZGc08ePwut6A2Io"}]},{"id":"mal-cs5138","title":"CS5138 Malware Analysis, UC","kind":"resource","links":[{"label":"class.malware.re","url":"https://class.malware.re/"}]},{"id":"mal-sliver","title":"Sliver C2 tutorial","kind":"resource","links":[{"label":"dominicbreuker.com","url":"https://dominicbreuker.com/post/learning_sliver_c2_01_installation/"}]},{"id":"mal-prelude","title":"Prelude's live streams","kind":"resource","links":[{"label":"YouTube @Preludeorg","url":"https://www.youtube.com/@Preludeorg"}]},{"id":"mal-cr0w","title":"Cr0w's YouTube Channel","kind":"resource","links":[{"label":"YouTube @crr0ww","url":"https://www.youtube.com/@crr0ww"}]}]},{"id":"mal-labs","title":"Labs \u0026 Real Samples","description":"After learning the basics of malware reversing and behavior, move on to reversing real samples.","items":[{"id":"mal-reverse-real","title":"Reverse real malware samples (safely in isolated VMs)","kind":"practice"},{"id":"mal-unicorn","title":"Labs by Malware Unicorn","kind":"practice","links":[{"label":"malwareunicorn.org","url":"https://malwareunicorn.org/#/workshops"}]},{"id":"mal-vx","title":"VX Underground","description":"The largest collection of malware source code, samples, and papers on the internet.","kind":"resource","links":[{"label":"vx-underground.org","url":"https://www.vx-underground.org/"}]},{"id":"mal-infosec-ref","title":"Malware section from the Infosec Reference","kind":"resource","links":[{"label":"GitHub","url":"https://github.com/rmusser01/Infosec_Reference/blob/master/Draft/Malware.md"}]},{"id":"mal-bazaar","title":"MalwareBazaar","kind":"resource","links":[{"label":"bazaar.abuse.ch","url":"https://bazaar.abuse.ch/"}]}]}]},{"id":"os-fundamentals","index":"09","filename":"os-fundamentals.html","title":"OS Fundamentals","shortTitle":"OS Fundamentals","summary":"Bootloaders, kernels, OSTEP, Linux labs, and Rust OS projects.","intro":"Even if you aren't certain you want to commit to kernel development yet, the concepts are fascinating and make a great vacation project.","prereqNote":"Make sure to read the OSDev required knowledge before getting started.","prereqLinks":[{"label":"OSDev Required Knowledge","url":"https://wiki.osdev.org/Required_Knowledge"}],"prereqIds":["languages","computer-architecture","assembly"],"subsections":[{"id":"os-core","title":"Guides, Books \u0026 Labs","items":[{"id":"os-wiki","title":"OS Dev Wiki","description":"The go-to place for OS development — well documented and also helps eyes to bleed.","kind":"resource","links":[{"label":"wiki.osdev.org","url":"https://wiki.osdev.org"}]},{"id":"os-linux-labs","title":"Linux Kernel Labs","kind":"resource","links":[{"label":"linux-kernel-labs.github.io","url":"https://linux-kernel-labs.github.io/refs/heads/master/"}]},{"id":"os-awesome-tuts","title":"Tutorials section from awesome-os","kind":"resource","links":[{"label":"GitHub","url":"https://github.com/jubalh/awesome-os#tutorials"}]},{"id":"os-brokenthorn","title":"Broken Thorn's Tutorial","kind":"resource","links":[{"label":"brokenthorn.com","url":"http://www.brokenthorn.com/Resources/"}]},{"id":"os-ostep","title":"Operating Systems: Three Easy Pieces (OSTEP)","kind":"resource","links":[{"label":"pages.cs.wisc.edu/~remzi/OSTEP","url":"https://pages.cs.wisc.edu/~remzi/OSTEP/"}]},{"id":"os-little-book","title":"Little OS Book","kind":"resource","links":[{"label":"littleosbook.github.io","url":"https://littleosbook.github.io/"}]},{"id":"os-blog-os","title":"Blog OS: Writing an OS in Rust","kind":"resource","links":[{"label":"os.phil-opp.com","url":"https://os.phil-opp.com/"}]},{"id":"os-bootlin","title":"Bootlin Slides and Labs","kind":"resource","links":[{"label":"bootlin.com/docs","url":"https://bootlin.com/docs/"}]},{"id":"os-539kernel","title":"539kernel: A Journey in Creating an OS Kernel","kind":"resource","links":[{"label":"539kernel.com","url":"https://539kernel.com/book/"}]},{"id":"os-awesome","title":"Awesome OS on GitHub","kind":"resource","links":[{"label":"jubalh/awesome-os","url":"https://github.com/jubalh/awesome-os"}]},{"id":"os-discord","title":"Discord server (OS dev channel)","kind":"community","links":[{"label":"Join Discord","url":"https://discord.gg/mAKetvg2eX"}]}]},{"id":"os-projects","title":"Stuff to Work On","items":[{"id":"os-haiku","title":"Haiku","kind":"project","links":[{"label":"haiku-os.org","url":"https://www.haiku-os.org/"}]},{"id":"os-reactos","title":"ReactOS","kind":"project","links":[{"label":"reactos.org/architecture","url":"https://reactos.org/architecture/"}]},{"id":"os-eudyptula","title":"The Eudyptula Challenge","kind":"practice","links":[{"label":"eudyptula-challenge.org","url":"http://www.eudyptula-challenge.org/"}]},{"id":"os-redox","title":"Redox","kind":"project","links":[{"label":"redox-os.org","url":"https://www.redox-os.org/"}]},{"id":"os-rust-more","title":"More Rust OS projects","kind":"project","links":[{"label":"OSDev Rust page","url":"https://wiki.osdev.org/Rust"}]}]}]},{"id":"vm-internals","index":"10","filename":"vm-internals.html","title":"VM Internals","shortTitle":"VM Internals","summary":"Virtual machines, V8 bytecode, Dart VM, and JVM architecture.","intro":"Lists of VM internals to study while making progress in compiler engineering and browser development.","prereqIds":["languages"],"subsections":[{"id":"vm-list","title":"Runtime \u0026 VM Architecture","items":[{"id":"vm-build","title":"How to build a virtual machine","kind":"resource","links":[{"label":"YouTube video","url":"https://www.youtube.com/watch?v=OjaAToVkoTw"}]},{"id":"vm-js-v8","title":"JS internals \u0026 V8's bytecode","kind":"resource","links":[{"label":"Node.js V8 internals primer","url":"https://codeburst.io/node-js-v8-internals-an-illustrative-primer-83766e983bf6"},{"label":"Understanding V8's bytecode","url":"https://medium.com/dailyjs/understanding-v8s-bytecode-317d46c94775"}]},{"id":"vm-dart","title":"Dart VM architecture","kind":"resource","links":[{"label":"mrale.ph/dartvm","url":"https://mrale.ph/dartvm/"}]},{"id":"vm-jvm","title":"JVM structure \u0026 internals","kind":"resource","links":[{"label":"JVM Spec SE14","url":"https://docs.oracle.com/javase/specs/jvms/se14/html/jvms-2.html"},{"label":"JVM internals I","url":"https://blog.jamesdbloom.com/JVMInternals.html"},{"label":"JVM internals for beginners","url":"https://www.freecodecamp.org/news/jvm-tutorial-java-virtual-machine-architecture-explained-for-beginners/"}]}]}]},{"id":"collective-courses","index":"11","filename":"collective-courses.html","title":"Collective Courses","shortTitle":"Collective Courses","summary":"Cross-cutting courses combining hardware, OS, and compilers.","intro":"Collection of resources that cover two or more of the topics discussed in this roadmap.","prereqIds":[],"subsections":[{"id":"cc-list","title":"Multi-Topic Courses","items":[{"id":"cc-nand2tetris","title":"Nand To Tetris","description":"A course to teach you how to build a computer, OS, and a compiler from scratch.","kind":"resource","links":[{"label":"nand2tetris.org","url":"https://www.nand2tetris.org"}]},{"id":"cc-dive-into-systems","title":"Dive Into Systems","description":"A really good book to introduce you to systems programming.","kind":"resource","links":[{"label":"diveintosystems.org","url":"https://diveintosystems.org/"}]}]}]}],"seed":{"prerequisites":{"done":{},"notes":{},"custom":[],"scratchpad":"","updatedAt":0},"languages":{"done":{},"notes":{},"custom":[],"scratchpad":"","updatedAt":0},"computer-architecture":{"done":{},"notes":{},"custom":[],"scratchpad":"","updatedAt":0},"assembly":{"done":{},"notes":{},"custom":[],"scratchpad":"","updatedAt":0},"compilers":{"done":{},"notes":{},"custom":[],"scratchpad":"","updatedAt":0},"exploitation":{"done":{},"notes":{},"custom":[],"scratchpad":"","updatedAt":0},"browser-hacking":{"done":{},"notes":{},"custom":[],"scratchpad":"","updatedAt":0},"malware":{"done":{},"notes":{},"custom":[],"scratchpad":"","updatedAt":0},"os-fundamentals":{"done":{},"notes":{},"custom":[],"scratchpad":"","updatedAt":0},"vm-internals":{"done":{},"notes":{},"custom":[],"scratchpad":"","updatedAt":0},"collective-courses":{"done":{},"notes":{},"custom":[],"scratchpad":"","updatedAt":0}}};
+    (function () {
+      const themeKey = 'spr_theme';
+      try {
+        if (localStorage.getItem(themeKey) === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+
+      let activeView = 'overview'; // 'overview' | 'all' | sectionId
+      let filter = 'all';
+      let query = '';
+      let openNotes = {};
+      let memory = {};
+
+      function loadAll() {
+        DATA.sections.forEach(function (s) {
+          const key = 'spr_html_' + s.id;
+          try {
+            const raw = localStorage.getItem(key);
+            if (raw) {
+              const p = JSON.parse(raw);
+              memory[s.id] = {
+                done: p.done || {},
+                notes: p.notes || {},
+                custom: Array.isArray(p.custom) ? p.custom : [],
+                scratchpad: typeof p.scratchpad === 'string' ? p.scratchpad : '',
+                updatedAt: p.updatedAt || 0
+              };
+            } else if (DATA.seed && DATA.seed[s.id]) {
+              memory[s.id] = JSON.parse(JSON.stringify(DATA.seed[s.id]));
+              localStorage.setItem(key, JSON.stringify(memory[s.id]));
+            } else {
+              memory[s.id] = { done: {}, notes: {}, custom: [], scratchpad: '', updatedAt: 0 };
+            }
+          } catch (e) {
+            memory[s.id] = { done: {}, notes: {}, custom: [], scratchpad: '', updatedAt: 0 };
+          }
+        });
+      }
+
+      function saveSection(id) {
+        memory[id].updatedAt = Date.now();
+        try { localStorage.setItem('spr_html_' + id, JSON.stringify(memory[id])); } catch (e) {}
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function sectionStats(sec) {
+        const mem = memory[sec.id];
+        let total = mem.custom.length;
+        let done = mem.custom.filter(function (c) { return !!mem.done[c.id]; }).length;
+        sec.subsections.forEach(function (sub) {
+          sub.items.forEach(function (it) {
+            total += 1;
+            if (mem.done[it.id]) done += 1;
+          });
+        });
+        return { total: total, done: done, pct: total ? Math.round((done / total) * 100) : 0 };
+      }
+
+      function globalStats() {
+        let total = 0, done = 0;
+        DATA.sections.forEach(function (s) {
+          const st = sectionStats(s);
+          total += st.total;
+          done += st.done;
+        });
+        return { total: total, done: done, pct: total ? Math.round((done / total) * 100) : 0 };
+      }
+
+      function matches(secId, item) {
+        const mem = memory[secId];
+        const isDone = !!mem.done[item.id];
+        if (filter === 'remaining' && isDone) return false;
+        if (filter === 'done' && !isDone) return false;
+        if (query.trim()) {
+          const q = query.trim().toLowerCase();
+          const hay = ((item.title || '') + ' ' + (item.description || '') + ' ' + (item.note || '') + ' ' + (mem.notes[item.id] || '')).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      }
+
+      function renderItem(secId, item, isCustom) {
+        const mem = memory[secId];
+        const checked = !!mem.done[item.id];
+        const noteText = mem.notes[item.id] || '';
+        const noteKey = secId + ':' + item.id;
+        const noteOpen = !!openNotes[noteKey];
+        let linksHtml = '';
+        if (isCustom && item.url) {
+          linksHtml = '<div class="todo-links"><a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.url) + ' ↗</a></div>';
+        } else if (item.links && item.links.length) {
+          linksHtml = '<div class="todo-links">' + item.links.map(function (l) {
+            return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + ' ↗</a>';
+          }).join('') + '</div>';
+        }
+        const desc = isCustom ? item.note : item.description;
+        return '<div class="todo-row ' + (checked ? 'done' : '') + '">' +
+          '<input type="checkbox" data-sec="' + esc(secId) + '" data-toggle="' + esc(item.id) + '" ' + (checked ? 'checked' : '') + ' />' +
+          '<div class="todo-body">' +
+            '<div class="todo-title">' + esc(item.title) + (item.kind && item.kind !== 'resource' ? ' <span class="mono" style="font-size:11px;color:var(--subtle)">· ' + esc(item.kind) + '</span>' : '') + '</div>' +
+            (desc ? '<div class="todo-desc">' + esc(desc) + '</div>' : '') +
+            linksHtml +
+            (noteOpen ? '<textarea class="note-box" data-sec="' + esc(secId) + '" data-note="' + esc(item.id) + '" placeholder="Personal notes saved locally...">' + esc(noteText) + '</textarea>' : '') +
+          '</div>' +
+          '<div style="display:flex;gap:4px;flex-shrink:0">' +
+            '<button class="todo-note-btn" data-open-note="' + esc(noteKey) + '">' + (noteText.trim() ? 'Note*' : 'Note') + '</button>' +
+            (isCustom ? '<button class="todo-note-btn" style="color:var(--danger)" data-sec="' + esc(secId) + '" data-del="' + esc(item.id) + '">Delete</button>' : '') +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderSidebar() {
+        const gs = globalStats();
+        const sb = document.getElementById('sidebar');
+        sb.innerHTML =
+          '<div><div class="brand">System Programming</div><div class="brand-sub mono">' + gs.done + ' / ' + gs.total + ' done (' + gs.pct + '%)</div></div>' +
+          '<div class="nav-list">' +
+            '<button class="nav-btn ' + (activeView === 'overview' ? 'active' : '') + '" data-nav="overview"><span>Overview</span><span class="mono count">index.html</span></button>' +
+            '<button class="nav-btn ' + (activeView === 'all' ? 'active' : '') + '" data-nav="all"><span>All-in-One</span><span class="mono count">all.html</span></button>' +
+          '</div>' +
+          '<div class="nav-list">' +
+            DATA.sections.map(function (s) {
+              const st = sectionStats(s);
+              return '<button class="nav-btn ' + (activeView === s.id ? 'active' : '') + '" data-nav="' + esc(s.id) + '">' +
+                '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(s.index) + '. ' + esc(s.shortTitle) + '</span>' +
+                '<span class="mono count">' + st.done + '/' + st.total + '</span>' +
+              '</button>';
+            }).join('') +
+          '</div>';
+      }
+
+      function renderSectionBlock(sec, includeScratchAndForm) {
+        const st = sectionStats(sec);
+        const mem = memory[sec.id];
+        const prereqHtml = (sec.prereqNote || (sec.prereqLinks && sec.prereqLinks.length))
+          ? '<div class="prereq"><strong>Prerequisites:</strong> ' + esc(sec.prereqNote || '') +
+            ((sec.prereqLinks || []).map(function (l) {
+              return ' <a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + ' ↗</a>';
+            }).join('')) + '</div>'
+          : '';
+        const subs = sec.subsections.map(function (sub) {
+          const vis = sub.items.filter(function (i) { return matches(sec.id, i); });
+          return '<div class="sub-head"><h2>' + esc(sub.title) + '</h2><span class="mono" style="font-size:12px;color:var(--subtle)">' +
+            sub.items.filter(function (i) { return !!mem.done[i.id]; }).length + ' / ' + sub.items.length + '</span></div>' +
+            (sub.description ? '<div class="sub-desc">' + esc(sub.description) + '</div>' : '') +
+            '<div class="todo-list">' + (vis.length ? vis.map(function (it) { return renderItem(sec.id, it, false); }).join('') : '<div class="empty">No matching items.</div>') + '</div>';
+        }).join('');
+
+        const custVis = mem.custom.filter(function (c) { return matches(sec.id, c); });
+        const customSection = (mem.custom.length || includeScratchAndForm)
+          ? '<div class="sub-head"><h2>Custom Todos</h2><span class="mono" style="font-size:12px;color:var(--subtle)">' +
+              mem.custom.filter(function (c) { return !!mem.done[c.id]; }).length + ' / ' + mem.custom.length + '</span></div>' +
+            (mem.custom.length ? '<div class="todo-list">' + (custVis.length ? custVis.map(function (c) { return renderItem(sec.id, c, true); }).join('') : '<div class="empty">No matching custom todos.</div>') + '</div>' : '') +
+            (includeScratchAndForm ? '<form class="add-form" data-add-sec="' + esc(sec.id) + '">' +
+              '<input type="text" name="title" placeholder="Add a custom todo for ' + esc(sec.shortTitle) + '..." required />' +
+              '<div class="add-row"><input type="text" name="url" placeholder="Optional link (https://...)" /><input type="text" name="note" placeholder="Optional note" /></div>' +
+              '<div><button class="btn primary" type="submit">Add Todo</button></div></form>' : '')
+          : '';
+
+        const scratch = includeScratchAndForm
+          ? '<div class="section-block"><div class="sub-head"><h2>Page Scratchpad</h2><span class="mono" style="font-size:12px;color:var(--subtle)">saved under spr_html_' + esc(sec.id) + '</span></div>' +
+            '<textarea class="scratchpad" data-scratch="' + esc(sec.id) + '" placeholder="Notes for ' + esc(sec.title) + '...">' + esc(mem.scratchpad) + '</textarea></div>'
+          : '';
+
+        return '<section class="section-block">' +
+          '<div class="progress-wrap">' +
+            '<div class="progress-head"><span>' + esc(sec.index) + '. ' + esc(sec.title) + '</span><span class="mono"><strong>' + st.done + ' / ' + st.total + '</strong> (' + st.pct + '%)</span></div>' +
+            '<div class="bar"><div class="bar-fill" style="width:' + st.pct + '%"></div></div>' +
+          '</div>' +
+          prereqHtml + subs + customSection + scratch +
+        '</section>';
+      }
+
+      function render() {
+        renderSidebar();
+        const gs = globalStats();
+        const main = document.getElementById('main');
+        const activeSec = DATA.sections.find(function (s) { return s.id === activeView; });
+        const crumbName = activeView === 'overview' ? 'index.html' : (activeView === 'all' ? 'all.html' : activeSec.filename);
+
+        const topbar = '<div class="topbar">' +
+          '<div class="crumb mono">roadmap / <strong>' + esc(crumbName) + '</strong></div>' +
+          '<div class="actions">' +
+            '<button class="btn" id="themeBtn">' + (document.documentElement.classList.contains('dark') ? 'Light Mode' : 'Dark Mode') + '</button>' +
+            '<button class="btn" id="exportBtn">Backup JSON</button>' +
+          '</div>' +
+        '</div>';
+
+        const toolbar = '<div class="toolbar">' +
+          '<input class="search" id="searchInput" type="search" placeholder="Search roadmap items and notes..." value="' + esc(query) + '" />' +
+          '<div class="seg">' +
+            '<button type="button" data-filter="all" class="' + (filter === 'all' ? 'active' : '') + '">All</button>' +
+            '<button type="button" data-filter="remaining" class="' + (filter === 'remaining' ? 'active' : '') + '">Remaining</button>' +
+            '<button type="button" data-filter="done" class="' + (filter === 'done' ? 'active' : '') + '">Done</button>' +
+          '</div>' +
+        '</div>';
+
+        let body = '';
+        if (activeView === 'overview') {
+          body = '<h1>' + esc(DATA.intro.title) + '</h1>' +
+            '<p class="lead">' + esc(DATA.intro.lead) + ' <a href="' + esc(DATA.intro.reference.url) + '" target="_blank" rel="noopener noreferrer">' + esc(DATA.intro.reference.label) + ' ↗</a></p>' +
+            '<p class="meta-line">' + esc(DATA.intro.note) + '</p>' +
+            '<div class="progress-wrap">' +
+              '<div class="progress-head"><span>Overall Progress</span><span class="mono"><strong>' + gs.done + ' / ' + gs.total + '</strong> (' + gs.pct + '%)</span></div>' +
+              '<div class="bar"><div class="bar-fill" style="width:' + gs.pct + '%"></div></div>' +
+            '</div>' +
+            '<div class="overview-grid">' +
+              DATA.sections.map(function (s) {
+                const st = sectionStats(s);
+                return '<button class="overview-card" data-nav="' + esc(s.id) + '">' +
+                  '<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--subtle)" class="mono"><span>' + esc(s.filename) + '</span><span>' + st.done + '/' + st.total + '</span></div>' +
+                  '<div style="font-weight:700;font-size:16px">' + esc(s.index) + '. ' + esc(s.shortTitle) + '</div>' +
+                  '<div style="font-size:13px;color:var(--muted)">' + esc(s.summary) + '</div>' +
+                  '<div class="bar" style="margin-top:4px"><div class="bar-fill" style="width:' + st.pct + '%"></div></div>' +
+                '</button>';
+              }).join('') +
+            '</div>';
+        } else if (activeView === 'all') {
+          body = '<h1>All-in-One Roadmap</h1><p class="lead">Every page and todo combined into one scrollable HTML document, synced with the same per-page memory.</p>' + toolbar +
+            DATA.sections.map(function (s) { return renderSectionBlock(s, false); }).join('');
+        } else {
+          const idx = DATA.sections.findIndex(function (s) { return s.id === activeSec.id; });
+          const prev = idx > 0 ? DATA.sections[idx - 1] : null;
+          const next = idx < DATA.sections.length - 1 ? DATA.sections[idx + 1] : null;
+          body = '<h1>' + esc(activeSec.index) + '. ' + esc(activeSec.title) + '</h1>' +
+            '<p class="lead">' + esc(activeSec.intro) + '</p>' +
+            toolbar + renderSectionBlock(activeSec, true) +
+            '<div class="pager">' +
+              '<div>' + (prev ? '<button class="btn" data-nav="' + esc(prev.id) + '">← ' + esc(prev.shortTitle) + '</button>' : '') + '</div>' +
+              '<div>' + (next ? '<button class="btn" data-nav="' + esc(next.id) + '">' + esc(next.shortTitle) + ' →</button>' : '') + '</div>' +
+            '</div>';
+        }
+
+        main.innerHTML = topbar + body;
+        bindEvents();
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('[data-nav]').forEach(function (btn) {
+          btn.onclick = function () { activeView = btn.getAttribute('data-nav'); window.scrollTo(0, 0); render(); };
+        });
+        document.getElementById('themeBtn').onclick = function () {
+          document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem(themeKey, document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+          render();
+        };
+        document.getElementById('exportBtn').onclick = function () {
+          const blob = new Blob([JSON.stringify({ format: 'system-programming-roadmap-memory', version: 1, exportedAt: new Date().toISOString(), pages: memory }, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'system-programming-roadmap-memory.json';
+          a.click();
+        };
+        const search = document.getElementById('searchInput');
+        if (search) {
+          search.oninput = function (e) {
+            query = e.target.value;
+            const pos = e.target.selectionStart;
+            render();
+            const next = document.getElementById('searchInput');
+            if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+          };
+        }
+        document.querySelectorAll('[data-filter]').forEach(function (btn) {
+          btn.onclick = function () { filter = btn.getAttribute('data-filter'); render(); };
+        });
+        document.querySelectorAll('[data-toggle]').forEach(function (cb) {
+          cb.onchange = function () {
+            const sec = cb.getAttribute('data-sec');
+            const id = cb.getAttribute('data-toggle');
+            memory[sec].done[id] = cb.checked;
+            saveSection(sec);
+            render();
+          };
+        });
+        document.querySelectorAll('[data-open-note]').forEach(function (btn) {
+          btn.onclick = function () {
+            const k = btn.getAttribute('data-open-note');
+            openNotes[k] = !openNotes[k];
+            render();
+          };
+        });
+        document.querySelectorAll('[data-note]').forEach(function (ta) {
+          ta.oninput = function () {
+            const sec = ta.getAttribute('data-sec');
+            const id = ta.getAttribute('data-note');
+            memory[sec].notes[id] = ta.value;
+            saveSection(sec);
+          };
+        });
+        document.querySelectorAll('[data-del]').forEach(function (btn) {
+          btn.onclick = function () {
+            const sec = btn.getAttribute('data-sec');
+            const id = btn.getAttribute('data-del');
+            memory[sec].custom = memory[sec].custom.filter(function (c) { return c.id !== id; });
+            delete memory[sec].done[id];
+            delete memory[sec].notes[id];
+            saveSection(sec);
+            render();
+          };
+        });
+        document.querySelectorAll('[data-scratch]').forEach(function (ta) {
+          ta.oninput = function () {
+            const sec = ta.getAttribute('data-scratch');
+            memory[sec].scratchpad = ta.value;
+            saveSection(sec);
+          };
+        });
+        document.querySelectorAll('[data-add-sec]').forEach(function (form) {
+          form.onsubmit = function (e) {
+            e.preventDefault();
+            const sec = form.getAttribute('data-add-sec');
+            const title = form.querySelector('[name="title"]').value.trim();
+            const urlRaw = form.querySelector('[name="url"]').value.trim();
+            const note = form.querySelector('[name="note"]').value.trim();
+            if (!title) return;
+            const url = urlRaw ? (/^https?:\/\//i.test(urlRaw) ? urlRaw : 'https://' + urlRaw) : undefined;
+            memory[sec].custom.push({
+              id: 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+              title: title, url: url, note: note || undefined, createdAt: Date.now()
+            });
+            saveSection(sec);
+            render();
+          };
+        });
+      }
+
+      loadAll();
+      render();
+    })();
+  </script>
+</body>
+</html>
